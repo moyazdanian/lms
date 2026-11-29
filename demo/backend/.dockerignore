@@ -1,0 +1,25 @@
+# Dependencies are installed inside the image from composer.lock.
+vendor
+
+# Local secrets and machine-specific files.
+.env
+.env.*
+!.env.example
+.phpunit.cache
+.phpunit.result.cache
+.dockerignore
+
+# Runtime data lives on the `demo-storage` volume, not in the image. The
+# generated demo media is under database/demo-media and stays in the context.
+storage/app/**
+storage/framework/cache/**
+storage/framework/sessions/**
+storage/framework/views/**
+storage/logs/**
+bootstrap/cache/*.php
+
+# Not needed to serve the demo.
+tests
+node_modules
+.DS_Store
+Thumbs.db

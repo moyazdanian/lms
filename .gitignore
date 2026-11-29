@@ -38,6 +38,33 @@ localhost/storage/logs/*
 !localhost/storage/logs/.gitignore
 
 # ---------------------------------------------------------------------------
+# PHP / Laravel demo (demo/)
+# ---------------------------------------------------------------------------
+demo/backend/vendor/
+demo/backend/vendor.symlink/
+demo/backend/bootstrap/cache/*.php
+!demo/backend/bootstrap/cache/.gitignore
+demo/backend/public/storage
+demo/backend/public/hot
+demo/backend/.phpunit.cache/
+demo/backend/.phpunit.result.cache
+demo/backend/_ide_helper.php
+demo/backend/_ide_helper_models.php
+demo/backend/.phpstorm.meta.php
+demo/backend/storage/app/*
+!demo/backend/storage/app/.gitignore
+!demo/backend/storage/app/private/
+!demo/backend/storage/app/public/
+demo/backend/storage/app/private/*
+!demo/backend/storage/app/private/.gitignore
+demo/backend/storage/app/public/*
+!demo/backend/storage/app/public/.gitignore
+demo/backend/storage/framework/cache/data/*
+!demo/backend/storage/framework/cache/data/.gitignore
+demo/backend/storage/logs/*
+!demo/backend/storage/logs/.gitignore
+
+# ---------------------------------------------------------------------------
 # Node / Next.js storefront (frontend/)
 # ---------------------------------------------------------------------------
 node_modules/
@@ -45,6 +72,16 @@ frontend/.next/
 frontend/out/
 frontend/.vercel/
 frontend/.turbo/
+
+# ---------------------------------------------------------------------------
+# Node / Next.js demo (demo/frontend/)
+# ---------------------------------------------------------------------------
+demo/node_modules/
+demo/frontend/node_modules/
+demo/frontend/.next/
+demo/frontend/out/
+demo/frontend/.vercel/
+demo/frontend/.turbo/
 
 # ---------------------------------------------------------------------------
 # Build and packaging output
