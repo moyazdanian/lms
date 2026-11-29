@@ -83,5 +83,9 @@
   },
   "overrides": {
     "postcss": "$postcss"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "@parcel/watcher@2.6.0": true
   }
 }
