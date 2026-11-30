@@ -1,7 +1,8 @@
 # The public SkillForge demo: MySQL, the Laravel API + Filament admin, the
-# Next.js storefront and Caddy on a single domain.
+# Next.js storefront and Caddy on the product's two hostnames — the storefront
+# on WEB_DOMAIN and Laravel on API_DOMAIN.
 #
-#   cp .env.example .env      # set DEMO_DOMAIN and the database passwords
+#   cp .env.example .env      # set WEB_DOMAIN, API_DOMAIN, DB passwords
 #   docker compose up -d --build
 #
 # The demo reseeds itself every night at DEMO_RESET_AT (03:00 UTC by default).
@@ -46,8 +47,10 @@ services:
       APP_NAME: "SkillForge Demo"
       APP_ENV: production
       APP_DEBUG: "false"
-      APP_URL: "https://${DEMO_DOMAIN:-localhost}"
-      FRONTEND_URL: "https://${DEMO_DOMAIN:-localhost}"
+      # The API origin: admin panel, uploads and every generated media URL.
+      APP_URL: "https://${API_DOMAIN:-api.demo.localhost}"
+      # Where visitors land after signing in or out of the storefront.
+      FRONTEND_URL: "https://${WEB_DOMAIN:-demo.localhost}"
       APP_KEY: "${APP_KEY:-}"
 
       # Public demo switches. Leave DEMO_MODE on: without it every read-only
@@ -68,8 +71,10 @@ services:
       CACHE_STORE: database
 
       TRUSTED_PROXIES: "*"
-      SANCTUM_STATEFUL_DOMAINS: "${DEMO_DOMAIN:-localhost}"
-      CORS_ALLOWED_ORIGINS: "https://${DEMO_DOMAIN:-localhost}"
+      # Same-origin setup as the product: the browser posts to /login on the
+      # storefront host and Caddy proxies it, so the cookie is first-party.
+      SANCTUM_STATEFUL_DOMAINS: "${WEB_DOMAIN:-demo.localhost}"
+      CORS_ALLOWED_ORIGINS: "https://${WEB_DOMAIN:-demo.localhost}"
 
       FILESYSTEM_DISK: local
       LESSON_VIDEO_DISK: private
@@ -89,11 +94,12 @@ services:
     build:
       context: ./frontend
       args:
-        # Same origin as the storefront: Sanctum's session cookie stays
-        # first-party and the admin panel shares the hostname.
-        NEXT_PUBLIC_API_PROD_URL: "https://${DEMO_DOMAIN:-localhost}"
-        NEXT_PUBLIC_API_URL: "https://${DEMO_DOMAIN:-localhost}"
-        NEXT_PUBLIC_SITE_URL: "https://${DEMO_DOMAIN:-localhost}"
+        # The browser calls the API through the storefront origin (/api), so
+        # Sanctum's session cookie stays first-party.
+        NEXT_PUBLIC_API_PROD_URL: "https://${WEB_DOMAIN:-demo.localhost}"
+        # The API origin itself: used for the images Laravel serves.
+        NEXT_PUBLIC_API_URL: "https://${API_DOMAIN:-api.demo.localhost}"
+        NEXT_PUBLIC_SITE_URL: "https://${WEB_DOMAIN:-demo.localhost}"
         # The image optimizer cannot reach the public hostname from inside the
         # compose network, so the browser loads the original files.
         NEXT_IMAGE_UNOPTIMIZED: "1"
@@ -114,7 +120,8 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      DEMO_DOMAIN: "${DEMO_DOMAIN:-localhost}"
+      WEB_DOMAIN: "${WEB_DOMAIN:-demo.localhost}"
+      API_DOMAIN: "${API_DOMAIN:-api.demo.localhost}"
     volumes:
       - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - demo-caddy-data:/data

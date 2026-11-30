@@ -31,13 +31,18 @@ one before publishing.
 ## Deploy on a server
 
 Requirements: a Linux server with Docker Engine + Compose, ports 80 and 443
-open, and a domain (or subdomain) pointed at the server.
+open, and **two** hostnames pointed at the server — the same two-domain layout
+as the product:
+
+- `WEB_DOMAIN` — the Next.js storefront, e.g. `demo.example.com`
+- `API_DOMAIN` — Laravel: the API, `/admin` and `/storage`, e.g.
+  `api.demo.example.com`
 
 ```bash
 # 1. Copy this demo folder to the server, then:
 cd demo
 cp .env.example .env
-nano .env          # set DEMO_DOMAIN and the three database passwords
+nano .env          # set WEB_DOMAIN, API_DOMAIN and the database passwords
 
 # 2. Start the stack (first build takes a few minutes)
 docker compose up -d --build
@@ -46,11 +51,12 @@ docker compose up -d --build
 docker compose logs -f api
 ```
 
-Open `https://YOUR-DOMAIN` — Caddy requests the TLS certificate on its own.
-The admin panel is at `https://YOUR-DOMAIN/admin`.
+Open `https://demo.example.com` — Caddy requests both TLS certificates on its
+own. The admin panel is at `https://api.demo.example.com/admin`; the storefront
+redirects `/admin` there.
 
-DNS must resolve **before** the first start; Caddy cannot issue a certificate
-for a name that does not point at the machine yet.
+Both DNS records must resolve **before** the first start; Caddy cannot issue a
+certificate for a name that does not point at the machine yet.
 
 ### Sizing
 
@@ -103,18 +109,28 @@ installation it was copied into.
 
 ## Local trial
 
-Same command, with `DEMO_DOMAIN=localhost`:
+The two-domain defaults in `.env.example` already work locally:
 
 ```bash
 cp .env.example .env
-# set DEMO_DOMAIN=localhost
+# WEB_DOMAIN=demo.localhost
+# API_DOMAIN=api.demo.localhost
 docker compose up -d --build
 ```
 
-Caddy serves `https://localhost` with a local certificate; accept the browser
-warning once. `http://localhost` redirects to HTTPS.
+Browsers resolve every `*.localhost` name to `127.0.0.1`, so no hosts-file edit
+is needed. Caddy signs both names with its local CA; accept the warning once per
+host:
 
-The stack publishes only loopback ports for debugging:
+- Storefront: `https://demo.localhost`
+- Admin panel: `https://api.demo.localhost/admin`
+
+`http://` redirects to HTTPS on both.
+
+The stack also publishes loopback ports for debugging. They are fine for
+`curl` and for checking that a container answers, but signing in there fails:
+the pages are built for the HTTPS hostnames above, and Laravel only sets its
+session cookie over HTTPS.
 
 - API / admin: `http://127.0.0.1:8080`
 - Storefront: `http://127.0.0.1:3000`
@@ -134,7 +150,7 @@ demo/
 │   └── docker/                  demo entrypoint, nginx, php, supervisor
 ├── frontend/                   Next.js storefront (copy of frontend/)
 │   └── src/components/DemoBanner.jsx
-├── docker/caddy/Caddyfile      single-domain routing (/, /api, /admin)
+├── docker/caddy/Caddyfile      two-hostname routing (storefront / API+admin)
 ├── scripts/make_demo_media.py  reproducible media generator
 ├── docker-compose.yml
 └── .env.example
@@ -177,14 +193,17 @@ Password for all three: `Demo1234!`
 ## Troubleshooting
 
 **The site loads but every API call fails with 419.**  
-Your browser is on `http://` while `SESSION_SECURE_COOKIE=true`. Always use the
-HTTPS URL. For a plain-HTTP local trial, temporarily set
-`SESSION_SECURE_COOKIE: "false"` in `docker-compose.yml`.
+Your browser is on `http://`, or on one of the loopback debug ports, while
+`SESSION_SECURE_COOKIE=true`. Always use `https://` with the two hostnames from
+`.env`. If the storefront and the API ended up on different hosts than the
+ones baked into the bundle, rebuild the web image — `NEXT_PUBLIC_*` values are
+compiled in, not read at runtime.
 
-**The admin panel has no styles.**  
-Caddy must route Laravel's `/css/*`, `/js/*` and `/fonts/*` paths to the API
-container. The supplied Caddyfile does this; if you put the stack behind
-another proxy, copy those rules.
+**The admin panel has no styles, or /admin on the storefront answers 404.**  
+The admin panel is served by the API hostname, which proxies everything to the
+api container (Filament's `/css/*`, `/js/*`, `/fonts/*` included). The
+storefront redirects `/admin*` to `API_DOMAIN`. If you put the stack behind
+another proxy, route both hostnames and do not strip those paths.
 
 **Login says the credentials are wrong.**  
 Use the three addresses above with `Demo1234!`. If you changed the password,
@@ -207,8 +226,8 @@ the files. It does not need the network.
 
 ## Marketplace form answers
 
-- **Demo URL:** `https://YOUR-DOMAIN`
-- **Admin URL:** `https://YOUR-DOMAIN/admin`
+- **Demo URL:** `https://demo.example.com` (the storefront host)
+- **Admin URL:** `https://api.demo.example.com/admin` (the API host)
 - **Student login:** `jordan@skillforge.demo` / `Demo1234!`
 - **Instructor login:** `marcus@skillforge.demo` / `Demo1234!`
 - **Admin login:** `admin@skillforge.demo` / `Demo1234!`

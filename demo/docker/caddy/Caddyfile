@@ -1,48 +1,64 @@
-# One hostname for the whole demo: the Next.js storefront on /, the Laravel API
-# on /api and the Filament admin panel on /admin.
+# Two hostnames, exactly like the product stack:
 #
-# Caddy obtains and renews the TLS certificate automatically. Point the DNS
-# record at the server before the first start.
+#   WEB_DOMAIN  the Next.js storefront. Its JavaScript calls /api on this same
+#               origin, so Sanctum's session and XSRF-TOKEN cookies stay
+#               first-party and the login form works.
+#   API_DOMAIN  everything Laravel: the API, the Filament admin panel at
+#               /admin, uploaded media at /storage and the OAuth callbacks.
+#
+# Caddy obtains a certificate for each name on its own. Point both DNS records
+# at the server before the first start. Locally, demo.localhost and
+# api.demo.localhost resolve to 127.0.0.1 inside the browser and Caddy signs
+# them with its local CA.
 {
 	admin off
 }
 
-{$DEMO_DOMAIN} {
+{$WEB_DOMAIN} {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
 
-	# Laravel: API, Sanctum, the admin panel, Livewire, uploaded media and the
-	# health endpoint.
-	@laravel path /api/* /sanctum/* /admin* /livewire* /storage/* /up
-	handle @laravel {
-		reverse_proxy api:80
-	}
-
-	# The storefront's login/register forms post to Laravel while the page
-	# itself is Next.js, so only these POSTs are proxied.
-	@authPost {
+	# The API and Laravel's cookie-auth endpoints.
+	@apiPath path /api/* /sanctum/*
+	@apiPost {
 		method POST
-		path /login /logout /register /forgot-password /reset-password /email/verification-notification
+		path /login /register /logout /forgot-password /reset-password /email/verification-notification
 	}
-	handle @authPost {
+	# /auth/google/redirect and /auth/google/callback belong to Laravel; the
+	# storefront's own /auth/callback page (two segments) does not.
+	@apiOauth path_regexp ^/auth/[^/]+/(redirect|callback)$
+
+	handle @apiPath {
 		reverse_proxy api:80
 	}
 
-	# Google OAuth redirect + callback.
-	@oauth path_regexp ^/auth/[^/]+/(redirect|callback)$
-	handle @oauth {
+	handle @apiPost {
 		reverse_proxy api:80
 	}
 
-	# Filament publishes its CSS/JS/fonts from Laravel's public directory.
-	# Next.js serves its own bundle under /_next, so these paths are free.
-	@backendAssets path /css/* /js/* /fonts/*
-	handle @backendAssets {
+	handle @apiOauth {
 		reverse_proxy api:80
 	}
 
-	# Everything else is the storefront.
+	# The admin panel lives on the API origin. Redirect instead of letting the
+	# storefront answer 404 for a URL people will try by hand.
+	@admin path /admin /admin/*
+	handle @admin {
+		redir https://{$API_DOMAIN}{uri} 308
+	}
+
+	# Everything else is the storefront, including the /login and /register
+	# pages those POSTs come from.
 	handle {
 		reverse_proxy web:3000
 	}
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+
+	# Filament's CSS/JS/fonts, /storage, /admin, /api and the OAuth callbacks
+	# are all served by Laravel on this origin.
+	reverse_proxy api:80
 }
