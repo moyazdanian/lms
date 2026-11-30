@@ -104,13 +104,37 @@ class DemoReset extends Command
         }
 
         foreach (['cache', 'sessions', 'views'] as $folder) {
-            $path = storage_path('framework/'.$folder);
-            File::ensureDirectoryExists($path);
-            File::cleanDirectory($path);
+            $this->clearDirectory(storage_path('framework/'.$folder));
         }
 
         // The file cache store keeps its data one level deeper; deleting the
         // parent contents removes it, so put it back before the next request.
         File::ensureDirectoryExists(storage_path('framework/cache/data'));
+    }
+
+    /**
+     * Empty a runtime directory while keeping its tracked .gitignore, so a
+     * reset in a working checkout does not leave dozens of session and view
+     * cache files reported as untracked.
+     */
+    private function clearDirectory(string $directory): void
+    {
+        File::ensureDirectoryExists($directory);
+
+        foreach (File::files($directory) as $file) {
+            if ($file->getFilename() !== '.gitignore') {
+                File::delete($file->getPathname());
+            }
+        }
+
+        foreach (File::directories($directory) as $subDirectory) {
+            // Recurse where a tracked .gitignore lives (the file cache keeps
+            // one under cache/data); otherwise the directory is disposable.
+            if (File::exists($subDirectory.'/.gitignore')) {
+                $this->clearDirectory($subDirectory);
+            } else {
+                File::deleteDirectory($subDirectory);
+            }
+        }
     }
 }

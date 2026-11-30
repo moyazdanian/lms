@@ -14,8 +14,14 @@ Route::post('/register', [RegisteredUserController::class, 'store'])
     ->middleware(['guest' , 'throttle:auth'])
     ->name('register');
 
+/*
+ * No `guest` middleware: the demo login page lets a visitor switch between the
+ * student, instructor and admin accounts without signing out first. Answering
+ * a second login with a redirect (as `guest` does) would also break the SPA's
+ * XHR, because the redirect target is not CORS-enabled.
+ */
 Route::post('/login', [CookieAuthController::class, 'login'])
-    ->middleware(['guest' , 'throttle:auth'])
+    ->middleware(['throttle:auth'])
     ->name('login');
 
 Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])

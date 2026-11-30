@@ -16,6 +16,13 @@ class CookieAuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        // A visitor may already hold a session from a previous demo account.
+        // Drop it so switching roles always starts from a clean state instead
+        // of failing the `guest` check or carrying the old cart around.
+        if (Auth::guard('web')->check()) {
+            Auth::guard('web')->logout();
+        }
+
         if (!Auth::guard('web')->attempt($credentials)) {
             return response()->json(['message' => 'Invalid credentials'], 401);
         }

@@ -15,7 +15,7 @@ real `localhost/` or `frontend/` applications.
 | Area | What the demo shows |
 | --- | --- |
 | Storefront | Home page, catalogue, categories, course detail, curriculum, preview videos, blog, instructors, certificates |
-| Student | `jordan@skillforge.demo` — three enrollments, lesson progress, a completed course with a certificate, wishlist and cart |
+| Student | `jordan@skillforge.demo` — four enrollments (one free), lesson progress, a completed course with a certificate, wishlist and cart |
 | Instructor | `marcus@skillforge.demo` — courses, sales, earnings, payout request, instructor profile |
 | Admin | `admin@skillforge.demo` — the full Filament panel at `/admin`, with every write action disabled and explained |
 | Catalogue | 7 published courses with designed covers and preview videos; one course has 11 lessons with lesson videos (4 unique lesson recordings) |

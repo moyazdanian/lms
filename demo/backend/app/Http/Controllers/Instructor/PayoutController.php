@@ -665,7 +665,7 @@ class PayoutController extends Controller
             });
         }
 
-        if(!empty($data['status'] && $data['status'] !== 'all')){
+        if(!empty($data['status']) && $data['status'] !== 'all'){
             $status = $data['status'];
             $query->where(function ($q) use($status){
                 $q->whereHas('payment' , fn($qu) => $qu->where('status' , $status));

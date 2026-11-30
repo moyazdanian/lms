@@ -2,7 +2,7 @@ import { getInstructor } from "@/lib/api/courses";
 import InstructorProfile from "./InstructorDetails";
 
 export async function generateMetadata({ params }) {
-  const { id } = params;
+  const { id } = await params;
   const instructor = await getInstructor(id);
 
   return {
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function InstructorDetails({ params }) {
-  const { id } = params;
+  const { id } = await params;
 
   const instructor = await getInstructor(id);
 
