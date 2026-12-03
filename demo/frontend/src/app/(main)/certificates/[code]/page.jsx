@@ -1,10 +1,10 @@
+import { getCertificateVerification } from "@/lib/api/quiz";
 import { AwardIcon, ShieldCheckIcon, ShieldXIcon } from "lucide-react";
 import Link from "next/link";
-import { verifyCertificate } from "@/lib/api/quiz";
 
 async function fetchCertificate(code) {
   try {
-    return await verifyCertificate(code);
+    return await getCertificateVerification(code);
   } catch (err) {
     console.error("[cert-verify] error:", err);
     return null;

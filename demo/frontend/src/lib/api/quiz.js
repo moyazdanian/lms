@@ -1,4 +1,6 @@
 import request from "@/utilities/AxiosUtils";
+import { fetchApi } from "./fetchApi";
+import { apiUrl } from "./baseUrl";
 
 /**
  * Student-facing quiz + certificate API.
@@ -91,4 +93,21 @@ export function verifyCertificate(code) {
     url: `/api/v1/verify-certificate/${code}`,
     method: "GET",
   });
+}
+
+export async function getCertificateVerification(code) {
+  const response = await fetchApi(
+    apiUrl(`/api/v1/verify-certificate/${encodeURIComponent(code)}`),
+    { cache: "no-store" },
+  );
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Certificate verification failed (${response.status})`);
+  }
+
+  return response.json();
 }

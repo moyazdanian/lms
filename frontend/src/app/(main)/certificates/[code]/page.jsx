@@ -1,10 +1,10 @@
 import { AwardIcon, ShieldCheckIcon, ShieldXIcon } from "lucide-react";
 import Link from "next/link";
-import { verifyCertificate } from "@/lib/api/quiz";
+import { getCertificateVerification } from "@/lib/api/quiz";
 
 async function fetchCertificate(code) {
   try {
-    return await verifyCertificate(code, { timeout: 10000 });
+    return await getCertificateVerification(code);
   } catch {
     return null;
   }
