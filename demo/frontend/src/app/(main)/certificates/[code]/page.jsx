@@ -1,11 +1,16 @@
 import { AwardIcon, ShieldCheckIcon, ShieldXIcon } from "lucide-react";
 import Link from "next/link";
 import { verifyCertificate } from "@/lib/api/quiz";
+import { apiUrl } from "@/lib/api/baseUrl";
 
 async function fetchCertificate(code) {
   try {
-    return await verifyCertificate(code, { timeout: 10000 });
-  } catch {
+    // return await verifyCertificate(code);
+    const url = process.env.NEXT_PUBLIC_API_URL + `/api/v1/verify-certificate/${code}`;
+    console.log(url)
+    return fetch(url);
+  } catch (err) {
+    console.error("[cert-verify] error:", err);
     return null;
   }
 }

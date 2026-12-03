@@ -21,7 +21,7 @@ const DEMO_ACCOUNTS = [
   {
     role: "Student",
     name: "Jordan Blake",
-    email: "jordan@skillforge.demo",
+    email: "jordan@lms.demo",
     description: "Enrolled courses, progress, a certificate and a wishlist.",
     icon: GraduationCap,
     accent: "text-sky-300 bg-sky-400/10 ring-sky-400/25",
@@ -29,7 +29,7 @@ const DEMO_ACCOUNTS = [
   {
     role: "Instructor",
     name: "Marcus Reed",
-    email: "marcus@skillforge.demo",
+    email: "marcus@lms.demo",
     description: "Teaching dashboard, sales, students and payouts.",
     icon: Presentation,
     accent: "text-violet-300 bg-violet-400/10 ring-violet-400/25",
@@ -37,7 +37,7 @@ const DEMO_ACCOUNTS = [
   {
     role: "Admin",
     name: "Ava Mitchell",
-    email: "admin@skillforge.demo",
+    email: "admin@lms.demo",
     description: "The Filament admin panel. Read-only in this demo.",
     icon: ShieldCheck,
     accent: "text-amber-300 bg-amber-400/10 ring-amber-400/25",
@@ -63,7 +63,7 @@ export default function Login() {
         <div className="w-full max-w-md justify-self-center rounded-2xl bg-white p-6 shadow-2xl dark:bg-gray-950 dark:shadow-gray-600 lg:justify-self-end">
           <h1 className="mb-2 text-center text-2xl font-semibold">Login</h1>
           <p className="mb-5 text-center text-sm text-gray-500 dark:text-gray-400">
-            Welcome back to the SkillForge demo.
+            Welcome back to the LMS demo.
           </p>
 
           <Formik

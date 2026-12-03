@@ -44,7 +44,7 @@ services:
       # Loopback only; Caddy is the public entry point.
       - "127.0.0.1:${API_PORT:-8080}:80"
     environment:
-      APP_NAME: "SkillForge Demo"
+      APP_NAME: "LMS Demo"
       APP_ENV: production
       APP_DEBUG: "false"
       # The API origin: admin panel, uploads and every generated media URL.

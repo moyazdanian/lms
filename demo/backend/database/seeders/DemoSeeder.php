@@ -52,9 +52,9 @@ class DemoSeeder extends Seeder
     /** One password for every demo account, shown on the login page. */
     public const PASSWORD = 'Demo1234!';
 
-    public const ADMIN_EMAIL = 'admin@skillforge.demo';
-    public const INSTRUCTOR_EMAIL = 'marcus@skillforge.demo';
-    public const STUDENT_EMAIL = 'jordan@skillforge.demo';
+    public const ADMIN_EMAIL = 'admin@lms.demo';
+    public const INSTRUCTOR_EMAIL = 'marcus@lms.demo';
+    public const STUDENT_EMAIL = 'jordan@lms.demo';
 
     /** @var array<string, User> */
     private array $users = [];
@@ -138,7 +138,7 @@ class DemoSeeder extends Seeder
     private function seedSettings(): void
     {
         General_setting::query()->create([
-            'site_name' => 'SkillForge',
+            'site_name' => 'LMS Demo',
             // The storefront renders the logo at 32×32 next to the name, so
             // the square mark is used here; the wide lockup is marketing art.
             'logo' => 'site-favicons/skillforge-icon.png',
@@ -149,7 +149,7 @@ class DemoSeeder extends Seeder
             'minimum_payout_amount' => 50,
             'quiz_default_pass_mark' => 70,
             'certificates_enabled' => true,
-            'contact_email' => 'hello@skillforge.demo',
+            'contact_email' => 'hello@lms.demo',
             'payout_methods' => [
                 ['value' => 'paypal', 'label' => 'PayPal', 'account_label' => 'Your PayPal email address'],
                 ['value' => 'wise', 'label' => 'Wise', 'account_label' => 'Your Wise email or account number'],
@@ -229,9 +229,9 @@ class DemoSeeder extends Seeder
 
         $instructors = [
             ['marcus', 'Marcus Reed', self::INSTRUCTOR_EMAIL, 'Full-stack engineer & educator', 'I have spent twelve years building products at agencies and startups, and now I teach the part most courses skip: how the pieces fit together once real users show up. My courses are project-first — you leave with something running, not a folder of notes.'],
-            ['sarah', 'Sarah Chen', 'sarah@skillforge.demo', 'Product designer', 'I design interfaces for fintech and developer tools. My teaching focuses on the decisions behind a screen: what to remove, what to make obvious, and how to test an idea before polishing it.'],
-            ['priya', 'Priya Nair', 'priya@skillforge.demo', 'Data lead', 'I build analytics teams and the pipelines behind them. I teach SQL and Python the way they are used at work — starting from a messy question, not a clean dataset.'],
-            ['daniel', 'Daniel Kim', 'daniel@skillforge.demo', 'Product & growth lead', 'I have launched products in three markets and learned that distribution is a product feature. My courses cover positioning, funnels and the small experiments that compound.'],
+            ['sarah', 'Sarah Chen', 'sarah@lms.demo', 'Product designer', 'I design interfaces for fintech and developer tools. My teaching focuses on the decisions behind a screen: what to remove, what to make obvious, and how to test an idea before polishing it.'],
+            ['priya', 'Priya Nair', 'priya@lms.demo', 'Data lead', 'I build analytics teams and the pipelines behind them. I teach SQL and Python the way they are used at work — starting from a messy question, not a clean dataset.'],
+            ['daniel', 'Daniel Kim', 'daniel@lms.demo', 'Product & growth lead', 'I have launched products in three markets and learned that distribution is a product feature. My courses cover positioning, funnels and the small experiments that compound.'],
         ];
 
         foreach ($instructors as [$key, $name, $email, $expertise, $bio]) {
@@ -243,9 +243,9 @@ class DemoSeeder extends Seeder
                 'status' => 'active',
                 'expertise' => $expertise,
                 'social_links' => json_encode([
-                    'website' => 'https://skillforge.demo/'.$key,
-                    'twitter' => 'https://x.com/skillforge',
-                    'linkedin' => 'https://linkedin.com/company/skillforge',
+                    'website' => 'https://lms.demo/'.$key,
+                    'twitter' => 'https://x.com/lms',
+                    'linkedin' => 'https://linkedin.com/company/lms',
                 ]),
                 'rating' => $key === 'marcus' ? 4.9 : 4.8,
             ]);
@@ -256,7 +256,7 @@ class DemoSeeder extends Seeder
         // the public instructors page.
         $this->users['elena'] = $this->createUser(
             'Elena Fischer',
-            'elena@skillforge.demo',
+            'elena@lms.demo',
             'instructor',
             null,
             'TypeScript course creator'
@@ -264,16 +264,16 @@ class DemoSeeder extends Seeder
 
         $students = [
             ['jordan', 'Jordan Blake', self::STUDENT_EMAIL, 'jordan', 'Product analyst'],
-            ['emma', 'Emma Wilson', 'emma@skillforge.demo', 'emma', 'Marketing coordinator'],
-            ['liam', 'Liam O\'Connor', 'liam@skillforge.demo', 'liam', 'Front-end developer'],
-            ['noah', 'Noah Patel', 'noah@skillforge.demo', 'noah', 'Operations manager'],
-            ['maya', 'Maya Thompson', 'maya@skillforge.demo', 'maya', 'UX researcher'],
-            ['alex', 'Alex Rivera', 'alex@skillforge.demo', 'alex', 'Data analyst'],
-            ['sofia', 'Sofia Rossi', 'sofia@skillforge.demo', 'sofia', 'Freelance designer'],
-            ['ethan', 'Ethan Brooks', 'ethan@skillforge.demo', 'ethan', 'Backend developer'],
-            ['hana', 'Hana Suzuki', 'hana@skillforge.demo', 'hana', 'Content strategist'],
-            ['owen', 'Owen Clarke', 'owen@skillforge.demo', 'owen', 'Photographer'],
-            ['chloe', 'Chloe Dubois', 'chloe@skillforge.demo', 'chloe', 'Product manager'],
+            ['emma', 'Emma Wilson', 'emma@lms.demo', 'emma', 'Marketing coordinator'],
+            ['liam', 'Liam O\'Connor', 'liam@lms.demo', 'liam', 'Front-end developer'],
+            ['noah', 'Noah Patel', 'noah@lms.demo', 'noah', 'Operations manager'],
+            ['maya', 'Maya Thompson', 'maya@lms.demo', 'maya', 'UX researcher'],
+            ['alex', 'Alex Rivera', 'alex@lms.demo', 'alex', 'Data analyst'],
+            ['sofia', 'Sofia Rossi', 'sofia@lms.demo', 'sofia', 'Freelance designer'],
+            ['ethan', 'Ethan Brooks', 'ethan@lms.demo', 'ethan', 'Backend developer'],
+            ['hana', 'Hana Suzuki', 'hana@lms.demo', 'hana', 'Content strategist'],
+            ['owen', 'Owen Clarke', 'owen@lms.demo', 'owen', 'Photographer'],
+            ['chloe', 'Chloe Dubois', 'chloe@lms.demo', 'chloe', 'Product manager'],
         ];
 
         foreach ($students as [$key, $name, $email, $avatar, $headline]) {
@@ -937,7 +937,7 @@ class DemoSeeder extends Seeder
             'amount' => 240.00,
             'currency' => 'usd',
             'status' => 'pending',
-            'payment_details' => 'PayPal · marcus@skillforge.demo',
+            'payment_details' => 'PayPal · marcus@lms.demo',
         ]);
     }
 
@@ -1129,7 +1129,7 @@ class DemoSeeder extends Seeder
                 'student_email' => $student->email,
                 'course_title' => $course->title,
                 'instructor_name' => $this->users['sarah']->name,
-                'site_name' => 'SkillForge',
+                'site_name' => 'lms',
                 'issued_at' => now()->subDays(11)->toIso8601String(),
             ],
             'issued_at' => now()->subDays(11),
@@ -1361,8 +1361,8 @@ class DemoSeeder extends Seeder
     private function seedFooterAndLegal(): void
     {
         Footer::query()->create([
-            'about' => 'SkillForge is a demo learning marketplace: practical video courses, clear progress and certificates you can verify.',
-            'copyright' => 'SkillForge demo. Fictional courses, instructors and payments.',
+            'about' => 'lms is a demo learning marketplace: practical video courses, clear progress and certificates you can verify.',
+            'copyright' => 'lms demo. Fictional courses, instructors and payments.',
             'links' => [
                 ['label' => 'Courses', 'url' => '/courses'],
                 ['label' => 'Instructors', 'url' => '/instructors'],
@@ -1371,16 +1371,16 @@ class DemoSeeder extends Seeder
                 ['label' => 'Terms of Service', 'url' => '/terms'],
             ],
             'social_links' => [
-                ['platform' => 'twitter', 'label' => 'Follow SkillForge on X', 'url' => 'https://x.com/'],
-                ['platform' => 'linkedin', 'label' => 'SkillForge on LinkedIn', 'url' => 'https://linkedin.com/'],
-                ['platform' => 'youtube', 'label' => 'SkillForge on YouTube', 'url' => 'https://youtube.com/'],
+                ['platform' => 'twitter', 'label' => 'Follow lms on X', 'url' => 'https://x.com/'],
+                ['platform' => 'linkedin', 'label' => 'lms on LinkedIn', 'url' => 'https://linkedin.com/'],
+                ['platform' => 'youtube', 'label' => 'lms on YouTube', 'url' => 'https://youtube.com/'],
             ],
             'is_active' => true,
         ]);
 
         LegalPage::query()->create([
             'terms_title' => 'Terms of Service',
-            'terms' => '<p><strong>This is a demo.</strong> SkillForge is a fictional product used to demonstrate a learning platform. No real purchases, contracts or accounts are created.</p><h2>Demo accounts</h2><p>The student, instructor and administrator accounts are shared with every visitor. Please do not enter personal information. Any content you create may be removed and all data is reset automatically.</p><h2>Availability</h2><p>The demo is provided as-is, without warranties, and may be taken offline or reset at any time.</p>',
+            'terms' => '<p><strong>This is a demo.</strong> lms is a fictional product used to demonstrate a learning platform. No real purchases, contracts or accounts are created.</p><h2>Demo accounts</h2><p>The student, instructor and administrator accounts are shared with every visitor. Please do not enter personal information. Any content you create may be removed and all data is reset automatically.</p><h2>Availability</h2><p>The demo is provided as-is, without warranties, and may be taken offline or reset at any time.</p>',
             'privacy_title' => 'Privacy Policy',
             'privacy' => '<p><strong>This is a demo.</strong> Course, order and account data shown here is fictional. The demo stores only the information needed to serve the sample experience.</p><h2>What we store</h2><p>Demo sign-in uses the shared accounts listed on the login page. Activity such as lesson progress is stored temporarily and deleted when the demo resets, normally once a day.</p><h2>Cookies</h2><p>The site uses a session cookie to keep you signed in and a CSRF cookie to protect forms. No advertising or third-party analytics cookies are used in the demo.</p>',
             'banner_title' => 'We value your privacy',

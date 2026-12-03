@@ -42,13 +42,13 @@ $checks = [
 foreach ($checks as $k=>$v) echo str_pad($k,18).": $v\n";
 
 echo "\nDemo users:\n";
-foreach (['admin@skillforge.demo','marcus@skillforge.demo','jordan@skillforge.demo'] as $email) {
+foreach (['admin@lms.demo','marcus@lms.demo','jordan@lms.demo'] as $email) {
   $u=User::where('email',$email)->first();
   echo $email.' => '.($u? $u->role.' / status '.$u->status : 'MISSING')."\n";
 }
 echo "\nFullstack course lessons: ".Lesson::whereHas('section',fn($q)=>$q->where('course_id',optional(Course::where('slug','fullstack-react-laravel')->first())->id))->count()."\n";
 echo "Jordan enrollments:\n";
-$j=User::where('email','jordan@skillforge.demo')->first();
+$j=User::where('email','jordan@lms.demo')->first();
 foreach (Enrollment::where('user_id',$j->id)->with('course')->get() as $e) echo '- '.$e->course->title.' / '.$e->status.' / '.$e->progress."\n";
 
 echo "\nMedia check:\n";

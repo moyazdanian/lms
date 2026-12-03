@@ -6,8 +6,11 @@
 # network instead of the public origin.
 FROM node:22-alpine AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
+ENV NPM_CONFIG_FETCH_RETRIES=5 \
+    NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=20000 \
+    NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT=120000
+COPY package.json ./
+RUN npm install
 
 FROM node:22-alpine AS builder
 WORKDIR /app

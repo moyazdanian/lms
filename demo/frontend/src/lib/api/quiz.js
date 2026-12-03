@@ -86,9 +86,8 @@ export function getMyCertificates(options = {}) {
 }
 
 /** GET /api/v1/verify-certificate/{code} — public */
-export function verifyCertificate(code, options = {}) {
+export function verifyCertificate(code) {
   return callApi({
-    ...options,
     url: `/api/v1/verify-certificate/${code}`,
     method: "GET",
   });
